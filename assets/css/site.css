@@ -531,3 +531,8 @@ body.is-ready .split span span i{transform:none}
 .strip__logos img:hover{opacity:1;filter:none}
 .plogos img{mix-blend-mode:normal;filter:none;opacity:.92;max-height:26px}
 .plogos{background:transparent}
+
+/* strip: plain cream, logos blend in */
+.strip{background:var(--cream);border-block:1px solid var(--line)}
+.strip__logos img{mix-blend-mode:multiply;opacity:1;filter:none}
+.tbl th{white-space:normal}
