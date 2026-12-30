@@ -546,3 +546,6 @@ body.is-ready .split span span i{transform:none}
 .strip{background:var(--paper);border-block:1px solid var(--line)}
 .strip__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
 .strip__t{font-size:13.5px;color:var(--muted);max-width:44em}
+
+/* fix: retired single-page grid left a grey plate behind the strip */
+.strip__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;background:transparent;padding-block:clamp(16px,2.6vh,24px)}
