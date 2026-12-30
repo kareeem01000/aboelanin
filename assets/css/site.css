@@ -525,3 +525,9 @@ body.is-ready .split span span i{transform:none}
 }
 .strip__logos img{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.5)}
 .plogos img{mix-blend-mode:screen;filter:grayscale(1) brightness(2.4) contrast(1.2)}
+
+/* partner logos: transparent PNGs on cream */
+.strip__logos img{mix-blend-mode:normal;filter:none;opacity:.85;max-height:30px}
+.strip__logos img:hover{opacity:1;filter:none}
+.plogos img{mix-blend-mode:normal;filter:none;opacity:.92;max-height:26px}
+.plogos{background:transparent}
