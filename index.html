@@ -26,14 +26,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/still-living.jpg">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__inner">
-    <img src="assets/img/logo-dark.png" alt="" class="intro__logo" width="295" height="263">
-    <span class="intro__line"></span>
-  </div>
+  <div class="intro__mask"></div>
+  <div class="intro__veil"></div>
+  <button class="intro__skip" id="introSkip" type="button">تخطي</button>
 </div>
 
 <header class="nav" id="nav">
@@ -62,10 +62,11 @@
 <main id="top">
 
   <!-- ============ HERO ============ -->
-  <section class="hero" id="hero">
+  <section class="hero" id="hero" data-tone="dark">
+    <div class="hero__sticky">
     <div class="hero__media">
       <!-- video: apartment walkthrough (studio footage) -->
-      <video class="hero__video" src="assets/video/hero.mp4" poster="assets/img/still-living.jpg"
+      <video disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" class="hero__video" src="assets/video/hero.mp4" poster="assets/img/still-living.jpg"
              autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="hero__scrim"></div>
     </div>
@@ -81,7 +82,7 @@
         <li>مطبخ</li><li>دريسنج</li><li>أثاث</li><li>تشطيب</li>
       </ul>
       <div class="hero__cta reveal">
-        <a class="btn btn--solid" href="https://wa.me/201270080590" target="_blank" rel="noopener">احجز معاينة</a>
+        <a class="btn btn--solid" data-magnet href="https://wa.me/201270080590" target="_blank" rel="noopener">احجز معاينة</a>
         <a class="btn btn--ghost" href="#work">شوف الأعمال</a>
       </div>
     </div>
@@ -90,6 +91,7 @@
       <span>اسحب لتحت</span>
       <i></i>
     </a>
+    </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -100,7 +102,7 @@
   </div>
 
   <!-- ============ INSTALLMENTS ============ -->
-  <section class="install" id="installments">
+  <section class="install" id="installments" data-tone="cream">
     <div class="wrap">
       <div class="install__head">
         <p class="kicker reveal">القسط هو الحل</p>
@@ -120,6 +122,11 @@
         <p class="partners__hint" aria-hidden="true">اسحبوا ←</p>
       </div>
 
+      <div class="install__stats reveal">
+        <div><b data-count="6">0</b><span>شركات تقسيط</span></div>
+        <div><b data-count="3">0</b><span>خطوات للتنفيذ</span></div>
+      </div>
+
       <div class="install__foot reveal">
         <p class="fineprint">تطبق الشروط والأحكام. التفاصيل حسب كل شركة.</p>
         <a class="btn btn--solid" href="https://wa.me/201270080590" target="_blank" rel="noopener">اسأل عن التقسيط</a>
@@ -127,8 +134,54 @@
     </div>
   </section>
 
+  <!-- ============ CALCULATOR ============ -->
+  <section class="calc" id="calc" data-tone="cream">
+    <div class="mark" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="calc__head">
+        <p class="kicker reveal">احسب قسطك</p>
+        <h2 class="h2 reveal">شوف القسط <em>قبل ما تسأل</em></h2>
+        <p class="lead reveal">حرّك السعر، اختار عدد الشهور والمقدم، وشوف الرقم الشهري التقديري.</p>
+      </div>
+
+      <div class="calc__panel reveal">
+        <div>
+          <div class="calc__row">
+            <label class="calc__label" for="price">سعر الشغل التقديري</label>
+            <output class="calc__price" id="priceOut">250,000 ج.م</output>
+          </div>
+          <input id="price" type="range" min="50000" max="1000000" step="5000" value="250000" aria-label="سعر الشغل التقديري بالجنيه">
+          <p class="calc__label">عدد الشهور</p>
+          <div class="calc__chips" role="group" aria-label="عدد الشهور">
+            <button class="calc__chip" type="button" data-term="12">12 شهر</button>
+            <button class="calc__chip" type="button" data-term="24">24 شهر</button>
+            <button class="calc__chip is-on" type="button" data-term="36">36 شهر</button>
+            <button class="calc__chip" type="button" data-term="48">48 شهر</button>
+          </div>
+          <p class="calc__label" style="margin-top:18px">المقدم</p>
+          <div class="calc__chips" role="group" aria-label="المقدم">
+            <button class="calc__chip is-on" type="button" data-down="0">بدون مقدم</button>
+            <button class="calc__chip" type="button" data-down="10">10%</button>
+            <button class="calc__chip" type="button" data-down="20">20%</button>
+            <button class="calc__chip" type="button" data-down="30">30%</button>
+          </div>
+        </div>
+        <div class="calc__out">
+          <span class="calc__label">القسط الشهري التقديري</span>
+          <strong class="calc__figure" id="monthly">6,944</strong>
+          <span class="calc__cur">ج.م / شهر</span>
+          <p class="calc__note">تقديري: السعر بعد المقدم ÷ عدد الشهور، من غير فوايد أو مصاريف إدارية.</p>
+        </div>
+      </div>
+
+      <div class="calc__partners" id="calcPartners" aria-live="polite"></div>
+      <p class="fineprint">الأرقام تقديرية ومحسوبة على سعر افتراضي، مش عرض سعر من الشركات. الشروط والفوايد بتتحدد مع كل شركة.</p>
+    </div>
+  </section>
+
   <!-- ============ STEPS ============ -->
-  <section class="steps" id="steps">
+  <section class="steps" id="steps" data-tone="dark">
+    <div class="mark mark--light" aria-hidden="true"></div>
     <div class="wrap">
       <div class="steps__head">
         <h2 class="h2 h2--light reveal">3 خطوات بسيطة</h2>
@@ -157,7 +210,7 @@
   </section>
 
   <!-- ============ BEFORE / AFTER ============ -->
-  <section class="ba" id="beforeafter">
+  <section class="ba" id="beforeafter" data-tone="dark">
     <div class="wrap ba__wrap">
       <div class="ba__copy">
         <h2 class="h2 h2--light reveal">قبل / بعد</h2>
@@ -178,62 +231,67 @@
   </section>
 
   <!-- ============ WORK ============ -->
-  <section class="work" id="work">
-    <div class="wrap">
-      <div class="work__head">
+  <section class="work" id="work" data-tone="cream">
+    <div class="work__pin">
+      <div class="wrap work__head">
         <h2 class="h2 reveal">الأعمال</h2>
         <p class="lead reveal">مطبخ · دريسنج · أثاث · تشطيب</p>
-      </div>
 
       <div class="filters" role="tablist" aria-label="تصفية الأعمال">
         <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">الكل</button>
         <button class="chip" data-filter="kitchen" role="tab" aria-selected="false">مطبخ</button>
         <button class="chip" data-filter="living" role="tab" aria-selected="false">معيشة وسفرة</button>
       </div>
+      </div>
 
-      <div class="grid" id="grid">
-        <article class="card card--wide" data-cat="living" data-type="video" data-src="assets/video/hero.mp4">
+      <div class="work__track" id="grid">
+        <article class="card card--wide" data-tilt data-cat="living" data-type="video" data-src="assets/video/hero.mp4">
           <div class="card__media">
             <img class="card__cover" src="assets/img/still-living.jpg" alt="معيشة — من أعمال الاستوديو" loading="lazy">
-            <video src="assets/video/hero.mp4" muted loop playsinline preload="none"></video>
+            <video disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" data-src="assets/video/hero.mp4" muted loop playsinline preload="none"></video>
             <span class="card__play" aria-hidden="true"></span>
           </div>
           <div class="card__meta"><h3>معيشة وسفرة</h3><span>شقة كاملة</span></div>
         </article>
-        <article class="card" data-cat="kitchen" data-type="video" data-src="assets/video/kitchen-2.mp4">
+        <article class="card" data-tilt data-cat="kitchen" data-type="video" data-src="assets/video/kitchen-2.mp4">
           <div class="card__media">
             <img class="card__cover" src="assets/img/still-kitchen2.jpg" alt="مطبخ — من أعمال الاستوديو" loading="lazy">
-            <video src="assets/video/kitchen-2.mp4" muted loop playsinline preload="none"></video>
+            <video disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" data-src="assets/video/kitchen-2.mp4" muted loop playsinline preload="none"></video>
             <span class="card__play" aria-hidden="true"></span>
           </div>
           <div class="card__meta"><h3>مطبخ</h3><span>خشب ودهان</span></div>
         </article>
-        <article class="card" data-cat="kitchen" data-type="image" data-src="assets/img/still-kitchen.jpg">
+        <article class="card" data-tilt data-cat="kitchen" data-type="image" data-src="assets/img/still-kitchen.jpg">
           <div class="card__media">
             <img src="assets/img/still-kitchen.jpg" alt="مطبخ — من أعمال الاستوديو" loading="lazy">
           </div>
           <div class="card__meta"><h3>مطبخ</h3><span>تنفيذ وتفاصيل</span></div>
         </article>
-        <article class="card" data-cat="living" data-type="image" data-src="assets/img/still-living2.jpg">
+        <article class="card" data-tilt data-cat="living" data-type="image" data-src="assets/img/still-living2.jpg">
           <div class="card__media">
             <img src="assets/img/still-living2.jpg" alt="سفرة — من أعمال الاستوديو" loading="lazy">
           </div>
           <div class="card__meta"><h3>سفرة</h3><span>رخام وخشب</span></div>
         </article>
-        <article class="card" data-cat="kitchen" data-type="video" data-src="assets/video/before-after.mp4">
+        <article class="card" data-tilt data-cat="kitchen" data-type="video" data-src="assets/video/before-after.mp4">
           <div class="card__media">
             <img class="card__cover" src="assets/img/ba-after.jpg" alt="مطبخ قبل وبعد التنفيذ" loading="lazy">
-            <video src="assets/video/before-after.mp4" muted loop playsinline preload="none"></video>
+            <video disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" data-src="assets/video/before-after.mp4" muted loop playsinline preload="none"></video>
             <span class="card__play" aria-hidden="true"></span>
           </div>
           <div class="card__meta"><h3>مطبخ</h3><span>قبل وبعد</span></div>
         </article>
       </div>
+
+      <div class="wrap work__foot">
+        <div class="work__hint"><i></i> كمّل لتحت، الأعمال بتتحرك</div>
+        <div class="work__prog"><i></i></div>
+      </div>
     </div>
   </section>
 
   <!-- ============ FEATURE: KITCHEN ============ -->
-  <section class="feature feature--dark" id="kitchen">
+  <section class="feature feature--dark" id="kitchen" data-tone="dark">
     <div class="wrap feature__wrap">
       <div class="feature__media reveal">
         <!-- still: kitchen from the studio's own footage -->
@@ -254,12 +312,12 @@
   </section>
 
   <!-- ============ FEATURE: DRESSING ============ -->
-  <section class="feature feature--cream" id="dressing">
+  <section class="feature feature--cream" id="dressing" data-tone="cream">
     <div class="wrap feature__wrap feature__wrap--rev">
       <div class="feature__media reveal">
         <!-- video: dressing room (studio footage) -->
         <img src="assets/img/still-dressing2.jpg" alt="دريسنج — من أعمال الاستوديو" loading="lazy">
-        <video src="assets/video/dressing.mp4" muted loop playsinline preload="none" data-inview-video></video>
+        <video disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" data-src="assets/video/dressing.mp4" muted loop playsinline preload="none" data-inview-video></video>
       </div>
       <div class="feature__copy">
         <p class="kicker reveal">دريسنج</p>
@@ -276,7 +334,7 @@
   </section>
 
   <!-- ============ PROJECTS ============ -->
-  <section class="projects" id="projects">
+  <section class="projects" id="projects" data-tone="dark">
     <div class="wrap projects__wrap">
       <h2 class="h2 h2--light reveal">من مشروعاتنا</h2>
       <div class="projects__row reveal">
@@ -290,17 +348,18 @@
   </section>
 
   <!-- ============ CONTACT ============ -->
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" data-tone="dark">
+    <div class="mark mark--light" aria-hidden="true"></div>
     <div class="wrap contact__wrap">
       <p class="kicker kicker--light reveal">لحجز معاينة أو استشارة</p>
       <h2 class="contact__title reveal">تعال نتكلم<br>عن بيتك.</h2>
 
       <div class="contact__actions reveal">
-        <a class="contact__big" href="https://wa.me/201270080590" target="_blank" rel="noopener">
+        <a class="contact__big" data-magnet href="https://wa.me/201270080590" target="_blank" rel="noopener">
           <span class="contact__bigLabel">واتساب</span>
           <span class="contact__bigNum" dir="ltr">01270080590</span>
         </a>
-        <a class="contact__big contact__big--alt" href="tel:+201270080400">
+        <a class="contact__big contact__big--alt" data-magnet href="tel:+201270080400">
           <span class="contact__bigLabel">اتصال</span>
           <span class="contact__bigNum" dir="ltr">01270080400</span>
         </a>
@@ -329,9 +388,23 @@
 
 <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="عرض العمل">
   <button class="lightbox__close" id="lbClose" aria-label="إغلاق">✕</button>
-  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="السابق">›</button>
-  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="التالي">‹</button>
   <div class="lightbox__stage" id="lbStage"></div>
+</div>
+
+<div class="wash" id="wash" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<div class="dock" id="dock">
+  <a class="dock__wa" href="https://wa.me/201270080590" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.37-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.13.63-.08.17-.2.73-.85.93-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.71-.17 1.39Z"/></svg>
+    واتساب
+  </a>
+  <a href="tel:+201270080400">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .7-.2 1l-2.3 2.3Z"/></svg>
+    اتصال
+  </a>
 </div>
 
 <script src="assets/js/site.js" defer></script>
